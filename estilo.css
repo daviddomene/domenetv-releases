@@ -63,8 +63,24 @@ a {
 }
 
 .version {
-  margin-top: 8px;
+  display: inline-block;
+  margin-top: 16px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(229, 9, 20, 0.15);
+  border: 1px solid rgba(229, 9, 20, 0.5);
+  color: #fff;
   font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.version[hidden] {
+  display: none;
+}
+
+.downloads p.file {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
 }
 
 .downloads,

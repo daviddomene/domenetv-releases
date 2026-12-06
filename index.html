@@ -14,7 +14,7 @@
   <div class="logo">DOMENE<span>TV</span></div>
   <h1>Tus listas IPTV, con aspecto de plataforma</h1>
   <p class="lead">Para la tele con el mando y para el PC con ratón y teclado.</p>
-  <p class="version" id="version"></p>
+  <p class="version" id="version" hidden></p>
 </header>
 
 <section class="downloads">
@@ -24,6 +24,7 @@
     <a class="btn primary"
       href="https://github.com/daviddomene/domenetv-releases/releases/latest/download/DomeneTV-setup.exe">Descargar
       para Windows</a>
+    <p class="file" data-asset="DomeneTV-setup.exe"></p>
     <details>
       <summary>Cómo instalarla</summary>
       <ol>
@@ -39,6 +40,7 @@
     <p>Google TV, Android TV y Fire TV Stick. Se maneja con el mando y se actualiza desde la propia app.</p>
     <a class="btn primary"
       href="https://github.com/daviddomene/domenetv-releases/releases/latest/download/DomeneTV.apk">Descargar APK</a>
+    <p class="file" data-asset="DomeneTV.apk"></p>
     <details>
       <summary>Cómo instalarla en la tele</summary>
       <ol>
@@ -79,11 +81,23 @@
 </footer>
 
 <script>
-  // number of the version the buttons download
+  // the version the buttons download, read from GitHub (nothing to edit here per release)
   fetch("https://api.github.com/repos/daviddomene/domenetv-releases/releases/latest")
     .then((r) => (r.ok ? r.json() : null))
     .then((r) => {
-      if (r && r.tag_name) document.getElementById("version").textContent = "Versión " + r.tag_name.replace(/^v/, "");
+      if (!r || !r.tag_name) return;
+      const version = r.tag_name.replace(/^v/, "");
+      const date = new Date(r.published_at).toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" });
+      const badge = document.getElementById("version");
+      badge.textContent = "Versión " + version + " · " + date;
+      badge.hidden = false;
+      document.querySelectorAll(".file").forEach((p) => {
+        const asset = (r.assets || []).find((a) => a.name === p.dataset.asset);
+        // the Windows installer is uploaded a while after the APK
+        p.textContent = asset
+          ? "Versión " + version + " · " + (asset.size / 1048576).toFixed(0) + " MB"
+          : "Versión " + version + " · preparándose, vuelve en unos minutos";
+      });
     })
     .catch(() => {});
 </script>
