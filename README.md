@@ -1,2 +1,4 @@
 # domenetv-releases
-Descargas de DomeneTV (APK para Android TV / Fire TV)
+Descargas de DomeneTV para Windows y Android TV / Fire TV.
+
+Web de descarga: https://daviddomene.github.io/domenetv-releases/

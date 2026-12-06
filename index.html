@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DomeneTV · Descargar</title>
+<meta name="description" content="DomeneTV: reproductor IPTV para Windows, Android TV y Fire TV. Tus listas con aspecto de plataforma de streaming.">
+<link rel="icon" href="icono.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="hero">
+  <img class="icon" src="icono.png" alt="" width="96" height="96">
+  <div class="logo">DOMENE<span>TV</span></div>
+  <h1>Tus listas IPTV, con aspecto de plataforma</h1>
+  <p class="lead">Para la tele con el mando y para el PC con ratón y teclado.</p>
+  <p class="version" id="version"></p>
+</header>
+
+<section class="downloads">
+  <article>
+    <h2>Windows</h2>
+    <p>Windows 10 y 11 (64 bits). Se instala sin permisos de administrador y se actualiza sola.</p>
+    <a class="btn primary"
+      href="https://github.com/daviddomene/domenetv-releases/releases/latest/download/DomeneTV-setup.exe">Descargar
+      para Windows</a>
+    <details>
+      <summary>Cómo instalarla</summary>
+      <ol>
+        <li>Abre <code>DomeneTV-setup.exe</code>.</li>
+        <li>Si Windows avisa «Windows protegió su PC», pulsa <strong>Más información → Ejecutar de todas
+            formas</strong> (la app no está firmada por una empresa).</li>
+        <li>Al terminar, DomeneTV aparece en el menú Inicio.</li>
+      </ol>
+    </details>
+  </article>
+  <article>
+    <h2>Android TV / Fire TV</h2>
+    <p>Google TV, Android TV y Fire TV Stick. Se maneja con el mando y se actualiza desde la propia app.</p>
+    <a class="btn primary"
+      href="https://github.com/daviddomene/domenetv-releases/releases/latest/download/DomeneTV.apk">Descargar APK</a>
+    <details>
+      <summary>Cómo instalarla en la tele</summary>
+      <ol>
+        <li>Instala la app <strong>Downloader</strong> desde la tienda de la tele.</li>
+        <li>Permite que Downloader instale apps: <em>Ajustes → Mi Fire TV (o Dispositivo) → Opciones para
+            desarrolladores → Instalar apps desconocidas</em>.</li>
+        <li>En Downloader escribe esta dirección y pulsa Ir:<br>
+          <code class="url">github.com/daviddomene/domenetv-releases/releases/latest/download/DomeneTV.apk</code></li>
+        <li>Pulsa <strong>Instalar</strong>.</li>
+      </ol>
+    </details>
+  </article>
+</section>
+
+<section class="features">
+  <article>
+    <h3>📱 Tu lista desde el móvil</h3>
+    <p>Escanea el QR de la pantalla y escribe tu lista Xtream o M3U en el móvil.</p>
+  </article>
+  <article>
+    <h3>🎬 Como una plataforma</h3>
+    <p>Filas con carátulas, sinopsis, «recién añadidas», estrenos y buscador.</p>
+  </article>
+  <article>
+    <h3>📺 Guía de programación</h3>
+    <p>«Ahora / Después» en tus canales.</p>
+  </article>
+</section>
+
+<section class="notice">
+  <p><strong>DomeneTV es solo un reproductor.</strong> No incluye ningún canal, lista ni contenido: reproduce las
+    listas que añade cada usuario.</p>
+</section>
+
+<footer>
+  <a href="https://github.com/daviddomene/domenetv-releases/releases">Todas las versiones</a>
+  <span>© 2026 DomeneTV</span>
+</footer>
+
+<script>
+  // number of the version the buttons download
+  fetch("https://api.github.com/repos/daviddomene/domenetv-releases/releases/latest")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((r) => {
+      if (r && r.tag_name) document.getElementById("version").textContent = "Versión " + r.tag_name.replace(/^v/, "");
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
